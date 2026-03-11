@@ -1,0 +1,431 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0c0c0e;
+    --bg-card: #141418;
+    --bg-card-hover: #1a1a20;
+    --border: #222228;
+    --border-hover: #36363f;
+    --text: #f0f0f2;
+    --text-muted: #8a8a94;
+    --accent: #d4a853;
+    --accent-2: #c99c3d;
+    --accent-soft: rgba(212, 168, 83, 0.12);
+    --gold: linear-gradient(135deg, #d4a853, #e8c872);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    --transition: 0.25s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 24px);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Background */
+.bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-glow--1 {
+    width: 480px;
+    height: 480px;
+    background: var(--accent);
+    top: -120px;
+    right: -80px;
+}
+
+.bg-glow--2 {
+    width: 360px;
+    height: 360px;
+    background: #8b6914;
+    bottom: 20%;
+    left: -100px;
+}
+
+.bg-glow--3 {
+    width: 280px;
+    height: 280px;
+    background: var(--accent-2);
+    bottom: -80px;
+    right: 10%;
+}
+
+/* Header */
+.header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: clamp(48px, 10vw, 80px) 0 clamp(32px, 6vw, 48px);
+}
+
+.badge {
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 100px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(212, 168, 83, 0.25);
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+}
+
+.title {
+    font-size: clamp(28px, 5.5vw, 44px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+}
+
+.gradient-text {
+    background: var(--gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: clamp(14px, 2.2vw, 16px);
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.65;
+}
+
+.link-gold {
+    color: var(--accent);
+    font-weight: 600;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition), color var(--transition);
+}
+
+.link-gold:hover {
+    color: var(--accent-2);
+    border-bottom-color: var(--accent-2);
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    z-index: 1;
+    padding: 0 0 clamp(40px, 8vw, 56px);
+}
+
+.hero-figure {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.hero-img {
+    max-width: min(320px, 85vw);
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow), 0 0 0 1px var(--border);
+    object-fit: contain;
+}
+
+.hero-figure figcaption {
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.hero-desc {
+    text-align: center;
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Steps */
+.steps-section {
+    position: relative;
+    z-index: 1;
+    padding: clamp(40px, 8vw, 56px) 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: clamp(20px, 3.5vw, 26px);
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+
+.steps-section .section-title {
+    margin-bottom: 28px;
+}
+
+.steps {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.step {
+    flex: 1;
+    min-width: 0;
+    max-width: 220px;
+    padding: 20px 16px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.step:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--gold);
+    color: #0c0c0e;
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.step p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.step-arrow {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 20px;
+    opacity: 0.35;
+}
+
+/* Voting */
+.voting {
+    position: relative;
+    z-index: 1;
+    padding: clamp(40px, 8vw, 56px) 0;
+}
+
+.voting .section-title {
+    margin-bottom: 8px;
+}
+
+.section-desc {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.candidates-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+@media (min-width: 480px) {
+    .candidates-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 640px) {
+    .candidates-grid {
+        gap: 12px;
+    }
+}
+
+.candidate-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--text);
+    transition: all var(--transition);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.candidate-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.candidate-card:hover {
+    border-color: rgba(212, 168, 83, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.candidate-card:hover::before {
+    opacity: 0.06;
+}
+
+.candidate-card:hover .candidate-arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+}
+
+.candidate-num {
+    font-size: 18px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.candidate-name {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+}
+
+.candidate-arrow {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: color var(--transition), transform var(--transition);
+    position: relative;
+    z-index: 1;
+}
+
+/* Conditions */
+.conditions {
+    position: relative;
+    z-index: 1;
+    padding: clamp(40px, 8vw, 56px) 0;
+}
+
+.conditions .section-title {
+    margin-bottom: 20px;
+}
+
+.conditions-list {
+    list-style: none;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.conditions-list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.conditions-list li::before {
+    content: '✧';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+/* Footer */
+.footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 28px 0 clamp(28px, 6vw, 40px);
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 639px) {
+    .step-arrow {
+        display: none;
+    }
+
+    .steps {
+        flex-direction: column;
+        align-items: stretch;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+
+    .step {
+        max-width: none;
+    }
+}
+
+@media (min-width: 900px) {
+    .container {
+        max-width: 800px;
+    }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    .candidate-card:hover,
+    .step:hover {
+        transform: none;
+    }
+
+    .candidate-card:hover .candidate-arrow {
+        transform: none;
+    }
+}
